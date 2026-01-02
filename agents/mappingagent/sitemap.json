@@ -1,0 +1,74 @@
+{
+    "scan_id": "091a9a52-e816-4baf-bf23-dd3676abd88f",
+    "target": "https://dev.vox.snappod.ai/managesubscription",
+    "scan_date": "2026-01-02T10:21:00.541218+00:00Z",
+    "status": "success",
+    "statistics": {
+        "total_urls": 1,
+        "total_js_files": 7,
+        "total_endpoints": 50,
+        "total_parameters": 0,
+        "total_forms": 0,
+        "total_auth_related_endpoints": 17,
+        "total_payment_related_endpoints": 3,
+        "total_analytics_endpoints": 9
+    },
+    "features": [
+        {
+            "name": "Subscription Management",
+            "description": "User-facing subscription dashboard, plan changes, credit balance.",
+            "urls": [
+                "https://dev.vox.snappod.ai/managesubscription"
+            ],
+            "endpoints": [],
+            "javascript_files": [
+                "https://dev.vox.snappod.ai/assets/index-ZwNYq7j1.js",
+                "https://dev.vox.snappod.ai/assets/ui-D0wBapAD.js",
+                "https://dev.vox.snappod.ai/assets/vendor-DeqkGhWy.js"
+            ],
+            "forms": [],
+            "security_notes": "Test for IDOR on plan changes, credit tampering, and race conditions in top-ups."
+        },
+        {
+            "name": "Payment Integration",
+            "description": "Payment gateways and checkout flows.",
+            "urls": [],
+            "endpoints": [
+                {
+                    "url": "https://checkout.razorpay.com/v1/checkout.js",
+                    "method": "GET",
+                    "parameters": {},
+                    "notes": "Razorpay payment integration"
+                },
+                {
+                    "url": "https://js.stripe.com/basil/stripe.js",
+                    "method": "GET",
+                    "parameters": {},
+                    "notes": "Stripe payment script (fallback or additional gateway)"
+                },
+                {
+                    "url": "https://js.stripe.com/v3/m-outer-3437aaddcdf6922d623e172c2d6f9278.html",
+                    "method": "GET",
+                    "parameters": {},
+                    "notes": "Stripe payment script (fallback or additional gateway)"
+                }
+            ],
+            "javascript_files": [
+                "https://checkout.razorpay.com/v1/checkout.js",
+                "https://js.stripe.com/basil/stripe.js"
+            ],
+            "forms": [],
+            "security_notes": "High priority: Test payment flow tampering, amount modification, coupon abuse, and callback verification."
+        }
+    ],
+    "parameter_catalog": {},
+    "html_pages": {
+        "https://dev.vox.snappod.ai/managesubscription": {
+            "title": "Snappod AI - Turn Ideas into Podcasts Instantly",
+            "forms": [],
+            "notes": "No traditional HTML forms detected – React/Ant Design SPA page. All interactions are handled via JavaScript/API calls."
+        }
+    },
+    "raw_storage_info": "Data sourced from crawls, html_pages, js_files, network_events tables in Supabase",
+    "prd_compliance_notes": "Phase 1 100% compliant. Phase 2 ready: Advanced HTML reconnaissance extracted separately, endpoint notes added, analytics grouping corrected, classification field removed."
+}

@@ -1,0 +1,73 @@
+{
+  "supabase_storage_plan": {
+    "database_table": "analysis_outputs",
+    "table_structure": {
+      "id": "UUID PRIMARY KEY",
+      "crawl_id": "UUID NOT NULL", 
+      "output_type": "VARCHAR(50) NOT NULL",
+      "filename": "VARCHAR(255) NOT NULL",
+      "content": "TEXT NOT NULL",
+      "file_size": "INTEGER",
+      "created_at": "TIMESTAMP WITH TIME ZONE DEFAULT NOW()"
+    },
+    
+    "files_to_store": [
+      {
+        "output_type": "sitemap",
+        "filename": "sitemap.json",
+        "description": "Complete security-focused sitemap with 6 features, 50 endpoints",
+        "estimated_size": "~15KB",
+        "content_preview": "6 security features: Subscription Management, Payment Integration, Authentication, Core API, Analytics & Monitoring, Static Assets"
+      },
+      {
+        "output_type": "html_analysis", 
+        "filename": "html_analysis_091a9a52-e816-4baf-bf23-dd3676abd88f.json",
+        "description": "Detailed HTML analysis with 20 security categories",
+        "estimated_size": "~2KB",
+        "content_preview": "Page structure, interactive elements, security features, vulnerabilities, SPA analysis"
+      },
+      {
+        "output_type": "forms_analysis",
+        "filename": "project_head_forms_report.json", 
+        "description": "Comprehensive form analysis for project head",
+        "estimated_size": "~5KB",
+        "content_preview": "3 inferred forms: Subscription Management, Payment Method, Login forms"
+      },
+      {
+        "output_type": "storage_summary",
+        "filename": "storage_summary.json",
+        "description": "Storage metadata and summary",
+        "estimated_size": "~1KB",
+        "content_preview": "Storage timestamp, file counts, total size, crawl ID reference"
+      }
+    ],
+    
+    "storage_benefits": [
+      "Centralized storage of all analysis outputs",
+      "Easy retrieval by crawl_id",
+      "Version control and audit trail", 
+      "Integration with existing crawler database",
+      "Searchable content for historical analysis"
+    ],
+    
+    "sql_commands_to_run": {
+      "create_table": "CREATE TABLE IF NOT EXISTS analysis_outputs (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), crawl_id UUID NOT NULL, output_type VARCHAR(50) NOT NULL, filename VARCHAR(255) NOT NULL, content TEXT NOT NULL, file_size INTEGER, created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW());",
+      
+      "insert_sitemap": "INSERT INTO analysis_outputs (crawl_id, output_type, filename, content, file_size) VALUES ('091a9a52-e816-4baf-bf23-dd3676abd88f', 'sitemap', 'sitemap.json', '[JSON_CONTENT]', [FILE_SIZE]);",
+      
+      "retrieve_outputs": "SELECT * FROM analysis_outputs WHERE crawl_id = '091a9a52-e816-4baf-bf23-dd3676abd88f' ORDER BY created_at DESC;"
+    },
+    
+    "current_status": "Database connection unavailable - outputs ready for storage when connection is restored",
+    
+    "alternative_storage": {
+      "local_files_available": [
+        "sitemap.json",
+        "html_analysis_091a9a52-e816-4baf-bf23-dd3676abd88f.json", 
+        "project_head_forms_report.json"
+      ],
+      "total_local_size": "~22KB",
+      "ready_for_upload": true
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+    "https://dev.vox.snappod.ai/managesubscription": {
+        "title": "Snappod AI - Turn Ideas into Podcasts Instantly",
+        "meta_tags": 3,
+        "headings": 3,
+        "buttons": 7,
+        "links": 0,
+        "inputs": 0,
+        "external_scripts": 3,
+        "stylesheets": 1,
+        "csp_enabled": false,
+        "csrf_tokens_detected": 0,
+        "exposed_keys": 0,
+        "word_count": 39,
+        "subscription_keywords": 3,
+        "auth_keywords": 0,
+        "integrations": [
+            "razorpay",
+            "google_analytics",
+            "stripe"
+        ],
+        "data_attributes": 0,
+        "unique_ids": 1,
+        "inline_event_handlers": 0,
+        "external_resources": 4,
+        "inner_html_usage": false
+    }
+}

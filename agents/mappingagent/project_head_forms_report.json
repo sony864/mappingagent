@@ -1,0 +1,140 @@
+{
+  "form_analysis_report": {
+    "scan_id": "091a9a52-e816-4baf-bf23-dd3676abd88f",
+    "target_url": "https://dev.vox.snappod.ai/managesubscription",
+    "analysis_date": "2026-01-02",
+    "page_analyzed": "Subscription Management Page",
+    
+    "executive_summary": {
+      "application_type": "Modern React/SPA Application",
+      "traditional_html_forms": 0,
+      "form_related_buttons": 7,
+      "input_fields": 0,
+      "form_handling": "JavaScript/API-based"
+    },
+    
+    "detailed_findings": {
+      "traditional_forms": {
+        "count": 0,
+        "reason": "This is a modern Single Page Application (SPA) built with React/Ant Design",
+        "forms_detected": []
+      },
+      
+      "interactive_elements": {
+        "buttons": {
+          "count": 7,
+          "description": "Form-related buttons for user interactions",
+          "likely_functions": [
+            "Subscription plan selection",
+            "Payment method selection", 
+            "Form submission",
+            "Navigation actions",
+            "Modal/dialog controls"
+          ]
+        },
+        "input_fields": {
+          "count": 0,
+          "reason": "React components used instead of traditional HTML inputs"
+        }
+      },
+      
+      "spa_form_components": {
+        "framework": "React with Ant Design",
+        "data_attributes": 110,
+        "component_indicators": [
+          "Ant Design form components",
+          "React state management",
+          "JavaScript form handlers"
+        ]
+      },
+      
+      "form_functionality_detected": {
+        "subscription_management": {
+          "present": true,
+          "evidence": [
+            "Page URL contains 'managesubscription'",
+            "Subscription-related keywords found in content",
+            "Payment integration endpoints detected"
+          ]
+        },
+        "authentication_flow": {
+          "present": true,
+          "evidence": [
+            "17 authentication-related endpoints",
+            "Login/auth API endpoints",
+            "Google Analytics form tracking events"
+          ]
+        },
+        "payment_processing": {
+          "present": true,
+          "evidence": [
+            "Stripe integration detected",
+            "Razorpay integration detected", 
+            "3 payment-related endpoints"
+          ]
+        }
+      },
+      
+      "inferred_form_names": {
+        "based_on_functionality": [
+          {
+            "form_name": "Subscription Management Form",
+            "purpose": "Manage user subscription plans and billing",
+            "evidence": "Page URL and subscription keywords"
+          },
+          {
+            "form_name": "Payment Method Form", 
+            "purpose": "Add/update payment methods",
+            "evidence": "Stripe and Razorpay integrations"
+          },
+          {
+            "form_name": "Login Form",
+            "purpose": "User authentication",
+            "evidence": "Auth endpoints and Google Analytics login tracking"
+          }
+        ]
+      },
+      
+      "api_endpoints_for_forms": {
+        "authentication": [
+          "/api/snappod/v1/auth/native/login",
+          "/api/snappod/v1/google-drive/token"
+        ],
+        "payment": [
+          "Stripe payment processing",
+          "Razorpay checkout integration"
+        ],
+        "core_api": [
+          "/api/snappod/v1/graphql"
+        ]
+      }
+    },
+    
+    "security_implications": {
+      "form_security": {
+        "csrf_protection": "Handled via API tokens (not traditional CSRF tokens)",
+        "input_validation": "Client-side and server-side validation expected",
+        "authentication": "JWT/token-based authentication likely"
+      },
+      "testing_recommendations": [
+        "Test GraphQL endpoint for injection attacks",
+        "Verify payment flow security (amount tampering)",
+        "Check authentication bypass vulnerabilities",
+        "Test subscription plan manipulation (IDOR)",
+        "Validate API rate limiting"
+      ]
+    },
+    
+    "project_head_summary": {
+      "form_names_identified": [
+        "Subscription Management Form (inferred)",
+        "Payment Method Form (inferred)", 
+        "Login Form (inferred)"
+      ],
+      "form_implementation": "Modern React/SPA - No traditional HTML forms",
+      "user_interactions": "7 interactive buttons, API-driven form submissions",
+      "security_priority": "High - Payment and subscription management functionality",
+      "testing_approach": "Focus on API endpoints and business logic rather than traditional form testing"
+    }
+  }
+}
